@@ -1,0 +1,21 @@
+@model IReadOnlyList<User>
+@{ ViewData["Title"] = "Kullanıcı rolleri"; }
+
+<h1>Kullanıcı rolleri</h1>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Kulüp</th><th>İşlemler</th></tr></thead>
+        <tbody>
+        @foreach (var account in Model)
+        {
+            <tr>
+                <td>@account.DisplayName</td>
+                <td>@account.Email</td>
+                <td>@(account.RoleCode switch { "Producer" => "Üretici", "Consumer" => "Tüketici", _ => "Admin" })</td>
+                <td>@(account.Club?.Name ?? "—")</td>
+                <td><a asp-action="Edit" asp-route-id="@account.Id">Rolü düzenle</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,28 @@
+@model KampusEtkinlik.ViewModels.CampusEventView
+@{
+    ViewData["Title"] = Model.Title;
+    var closed = Model.StartsAtUtc <= DateTime.UtcNow;
+}
+
+<p><a asp-action="Index">Etkinliklere dön</a></p>
+<h1>@Model.Title</h1>
+<p>@Model.Description</p>
+<dl>
+    <dt>Kulüp</dt><dd>@Model.ClubName</dd>
+    <dt>Konum</dt><dd>@Model.Location</dd>
+    <dt>Başlangıç (Türkiye saati)</dt><dd>@Model.StartsAt.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>Bitiş (Türkiye saati)</dt><dd>@Model.EndsAt.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>Kalan kontenjan</dt><dd id="remaining">@Model.Remaining</dd>
+    <dt>Katılım</dt><dd id="joined">@(Model.Joined ? "Katılım kaydın var" : "Katılım kaydın yok")</dd>
+</dl>
+<form id="participation-form" asp-action="Participation" asp-route-id="@Model.Id" method="post">
+    <input name="join" type="hidden" value="@(!Model.Joined ? "true" : "false")" />
+    <button type="submit" class="btn btn-primary" disabled="@(closed || (!Model.Joined && Model.Remaining == 0))">
+        @(closed ? "Katılım kapalı" : Model.Joined ? "Katılımı iptal et" : Model.Remaining == 0 ? "Kontenjan dolu" : "Etkinliğe katıl")
+    </button>
+</form>
+<p id="participation-message" class="mt-3" role="status"></p>
+
+@section Scripts {
+    <script src="~/js/events.js" asp-append-version="true"></script>
+}

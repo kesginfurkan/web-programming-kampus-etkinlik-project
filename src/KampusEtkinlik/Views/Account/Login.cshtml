@@ -1,0 +1,32 @@
+@model KampusEtkinlik.ViewModels.LoginForm
+@{
+    ViewData["Title"] = "Giriş yap";
+}
+
+<section class="mx-auto" style="max-width: 28rem">
+    <h1>Giriş yap</h1>
+    @if (TempData["AccountMessage"] is string message)
+    {
+        <p class="alert alert-success" role="status">@message</p>
+    }
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Giriş yap</button>
+        <a asp-action="Register" class="ms-3">Hesap oluştur</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

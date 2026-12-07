@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Ana sayfa";
+}
+
+<section class="py-4">
+    <h1>Kampüs Etkinlik</h1>
+    <p class="lead">Kulüp etkinliklerini keşfet, kontenjan dolmadan yerini ayırt.</p>
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <div class="d-flex gap-2">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Giriş yap</a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary">Hesap oluştur</a>
+        </div>
+    }
+    else
+    {
+        <p>Hoş geldin, @User.Identity.Name.</p>
+        <div class="d-flex flex-wrap gap-2">
+            @if (User.IsInRole("Consumer"))
+            {
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary">Etkinliklere göz at</a>
+            }
+            @if (User.IsInRole("Admin") || User.IsInRole("Producer"))
+            {
+                <a asp-controller="ManageEvents" asp-action="Index" class="btn btn-primary">Etkinlikleri yönet</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Clubs" asp-action="Index" class="btn btn-outline-primary">Kulüp yönetimi</a>
+                <a asp-controller="Roles" asp-action="Index" class="btn btn-outline-primary">Kullanıcı rolleri</a>
+            }
+        </div>
+    }
+</section>

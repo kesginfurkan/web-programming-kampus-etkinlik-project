@@ -1,0 +1,57 @@
+@model KampusEtkinlik.ViewModels.EventForm
+@{ ViewData["Title"] = Context.Request.RouteValues.ContainsKey("id") ? "Etkinliği düzenle" : "Etkinlik oluştur"; }
+
+<h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="Edit" asp-route-id="@Context.Request.RouteValues["id"]">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mb-3">
+            <label asp-for="ClubId" class="form-label"></label>
+            <select asp-for="ClubId" asp-items="Model.Clubs" class="form-select"
+                    data-val="true" data-val-required="Geçerli bir kulüp seç.">
+                <option value="">Kulüp seç</option>
+            </select>
+            <span asp-validation-for="ClubId" class="text-danger"></span>
+        </div>
+    }
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Location" class="form-label"></label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md mb-3">
+            <label asp-for="StartsAt" class="form-label"></label>
+            <input asp-for="StartsAt" type="datetime-local" class="form-control" />
+            <span asp-validation-for="StartsAt" class="text-danger"></span>
+        </div>
+        <div class="col-md mb-3">
+            <label asp-for="EndsAt" class="form-label"></label>
+            <input asp-for="EndsAt" type="datetime-local" class="form-control"
+                   data-val-after="Bitiş başlangıçtan sonra olmalıdır." data-val-after-other="#StartsAt" />
+            <span asp-validation-for="EndsAt" class="text-danger"></span>
+        </div>
+        <div class="col-md mb-3">
+            <label asp-for="Capacity" class="form-label"></label>
+            <input asp-for="Capacity" class="form-control" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

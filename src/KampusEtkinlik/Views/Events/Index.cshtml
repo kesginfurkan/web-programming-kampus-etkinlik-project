@@ -1,0 +1,55 @@
+@model IReadOnlyList<KampusEtkinlik.ViewModels.CampusEventView>
+@{ ViewData["Title"] = "Etkinlikler"; }
+
+<h1>Etkinlikler</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Şu anda listelenecek etkinlik yok.</p>
+}
+else
+{
+    <div class="row g-3 mb-3">
+        <div class="col-md">
+            <label for="event-search" class="form-label">Etkinlik ara</label>
+            <input id="event-search" type="search" class="form-control" />
+        </div>
+        <div class="col-md">
+            <label for="event-club" class="form-label">Kulüp</label>
+            <select id="event-club" class="form-select">
+                <option value="">Tüm kulüpler</option>
+                @foreach (var club in Model.Select(item => new { item.ClubId, item.ClubName }).Distinct()
+                    .OrderBy(club => club.ClubName))
+                {
+                    <option value="@club.ClubId">@club.ClubName</option>
+                }
+            </select>
+        </div>
+    </div>
+    <p id="event-count" role="status">@Model.Count etkinlik</p>
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            <article class="col-md-6 col-lg-4 event-card" data-club="@item.ClubId"
+                     data-search="@($"{item.Title} {item.ClubName} {item.Location}")">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="h5"><a asp-action="Details" asp-route-id="@item.Id">@item.Title</a></h2>
+                        <p class="mb-1">@item.ClubName</p>
+                        <p class="mb-1">@item.Location</p>
+                        <p class="mb-1">@item.StartsAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        <p class="mb-0">Kalan kontenjan <strong>@item.Remaining</strong></p>
+                        @if (item.Joined)
+                        {
+                            <p class="mt-2 mb-0 text-success">Katılım kaydın var</p>
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/events.js" asp-append-version="true"></script>
+}

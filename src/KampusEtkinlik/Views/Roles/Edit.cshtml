@@ -1,0 +1,33 @@
+@model KampusEtkinlik.ViewModels.RoleForm
+@{ ViewData["Title"] = "Rolü düzenle"; }
+
+<h1>Rolü düzenle</h1>
+<p>@Model.DisplayName</p>
+<form method="post" asp-action="Edit" asp-route-id="@Context.Request.RouteValues["id"]">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="RoleCode" class="form-label"></label>
+        <select asp-for="RoleCode" class="form-select">
+            <option value="Consumer">Tüketici</option>
+            <option value="Producer">Üretici</option>
+            <option value="Admin">Admin</option>
+        </select>
+        <span asp-validation-for="RoleCode" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClubId" class="form-label"></label>
+        <select asp-for="ClubId" asp-items="Model.Clubs" class="form-select"
+                data-val="true" data-val-requiredif="Üretici için bir kulüp seç."
+                data-val-requiredif-field="#RoleCode" data-val-requiredif-value="Producer">
+            <option value="">Kulüp seç</option>
+        </select>
+        <div class="form-text">Üretici rolü için bir kulüp seç.</div>
+        <span asp-validation-for="ClubId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
